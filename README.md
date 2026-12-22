@@ -13,7 +13,7 @@ ResXR itself is not modified — it stays as it is and available for everyone. A
 | **Unity** | 6000.3.24f1 (Unity 6.3 LTS) with Android Build Support |
 | **Meta XR SDK** | 205.0.0 (Core, MR Utility Kit, Haptics, Interaction OVR, Platform) · Audio 85.0.0 · Voice 85.0.1 |
 | **Headsets** | Meta Quest 2 / 3 / 3S / Pro (eye and face tracking need Quest Pro) |
-| **Based on** | ResXR `main` @ `6c3f0f8` (after v0.2.0) |
+| **Based on** | ResXR v0.2.1 (`main` @ `b0931ac`) |
 
 ## Starting a new project
 
