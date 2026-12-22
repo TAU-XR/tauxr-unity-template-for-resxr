@@ -32,6 +32,7 @@ public class TaskManager : ResXRSingleton<TaskManager>
     private void EndTask()
     {
         // setup end task conditions
+        _currentTrial = 0; // so the next task runs its trials too
     }
 
     private async UniTask BetweenTrialsFlow()
