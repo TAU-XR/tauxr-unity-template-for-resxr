@@ -6,7 +6,7 @@ This project uses third-party components that are licensed separately from the p
 
 ## Meta XR SDK
 
-This project requires the Meta XR SDK (version 78.0.0), which is automatically installed via Unity Package Manager based on package dependencies defined in `Packages/manifest.json`. The SDK itself is not included in this repository.
+This project requires the Meta XR SDK (version 205.0.0), which is automatically installed via Unity Package Manager based on package dependencies defined in `Packages/manifest.json`. The SDK itself is not included in this repository.
 
 Copyright © Meta Platform Technologies, LLC and its affiliates. All rights reserved.
 

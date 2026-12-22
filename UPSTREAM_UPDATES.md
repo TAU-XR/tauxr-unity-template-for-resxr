@@ -21,7 +21,17 @@ TAU-XR/<each new project>
 
 ## Pulling an update from ResXR
 
-You only need this if ResXR releases something you want (a bug fix, a new feature). Most of the time you won't.
+ResXR updates never arrive by themselves. **Check for a new version every 2-3 months** (and before starting a big project),
+and merge it manually with the steps below. If there is nothing useful, just note the check in the log.
+
+### Update log
+
+| Date | ResXR version | Notes |
+| ---- | ------------- | ----- |
+| 2026-10-25 | `6c3f0f8` (after v0.2.0) | Starting point of this template |
+| 2026-12-22 | v0.2.1 (`b0931ac`) | Licensing clean-up: commercial font and Mario coin model replaced, unused assets removed, docs corrected. No script changes |
+
+### Steps
 
 **One-time setup on a new machine** (the remote isn't stored in the repo):
 
@@ -45,7 +55,8 @@ Without it git simply uses its normal merge for those files.
 
 ```bash
 git fetch upstream
-git log --oneline main..upstream/main      # see what's new in ResXR
+git log --oneline main..upstream/main      # see what's new in ResXR (empty = up to date)
+git switch -c update-resxr                 # work on a branch, so main stays usable
 git merge upstream/main
 ```
 
@@ -55,6 +66,9 @@ Git will probably stop with conflicts. Expect them in the files we deliberately 
 | ------- | ---------- |
 | `Packages/manifest.json`, `Packages/packages-lock.json` | Keep **ours** (our SDK/Unity versions). If ResXR added a new package, add that line by hand. Then let Unity regenerate the lock file. |
 | `ProjectSettings/*` | Keep **ours**: `git checkout --ours ProjectSettings/ && git add ProjectSettings/` |
+| `Assets/Settings/Build Profiles/*`, `bundleVersion` | ResXR writes its own version number here, without a conflict. Restore ours: `git checkout main -- ProjectSettings/ProjectSettings.asset "Assets/Settings/Build Profiles"` (check first that ResXR changed nothing else in them). |
+| `.meta` file of an asset ResXR deleted | If nothing uses the asset, delete it too: `git rm "<path>"`. |
+| `README.md` | Keep **ours**. |
 | `Assets/ResXR/Meta components/*` | We moved this folder to `Assets/TAUXR/Meta components/`. Git usually follows the rename; if ResXR's change lands in the old path instead, move it across by hand (in the Unity editor, so the `.meta` files go with it). |
 | ResXR scripts we changed (list in the README, "Changes from ResXR") | Open the file and combine: keep our fix *and* their change. |
 | Scenes / prefabs (`.unity`, `.prefab`) | Usually keep **ours** and re-apply their change in the Unity editor — merging scene YAML by hand is error-prone. |
@@ -62,7 +76,12 @@ Git will probably stop with conflicts. Expect them in the files we deliberately 
 Then:
 1. Open the project in Unity 6000.3.24f1, fix any compile errors (ResXR is developed on an older SDK).
 2. Run the Base Scene on a Quest.
-3. `git commit` (finishes the merge) and `git push`.
+3. Update "Based on" and "Last update" in `README.md`, and the update log above.
+4. `git commit` (finishes the merge), then `git switch main`, `git merge update-resxr` and `git push`.
+   If you use a pull request instead, choose **Create a merge commit** - squash or rebase loses the link to ResXR.
+
+**Moving files:** always move or rename assets inside the Unity editor, or move the `.meta` file together with its
+asset. A new `.meta` gets a new ID, and every scene or prefab that used the asset loses it.
 
 **Taking a single fix instead of a whole release:**
 

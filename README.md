@@ -35,6 +35,7 @@ studio tool that is here at that moment. Changes made to the template later do n
 | `PROJECT_README_TEMPLATE.md` | README to fill in for each new project |
 | `UPSTREAM_UPDATES.md` | Maintaining this template: pulling ResXR updates, upgrading Unity/SDK |
 | `ResXR_Template_Documentation.md` | ResXR's own full documentation (also online at https://docs.resxr.org/unity/) |
+| `CHANGELOG.md`, `CITATION.cff` | ResXR's own changelog and citation file - they describe ResXR, not this template |
 
 To run: open `Assets/ResXR/Base Scene/Base Scene.unity`, make sure the Base Scene is first in **File → Build
 Profiles**, then press Play (Quest Link) or **Build And Run**.
@@ -100,6 +101,7 @@ template changes:
 | `Utilities/General Scripts/FollowTransform.cs` | Adds `HasTarget` |
 | `Utilities/General Scripts/ResXRSingleton.cs` | A duplicate singleton stops after destroying itself (no longer runs its setup) |
 | `Flow Management/SessionManager.cs` | `BetweenTasksFlow` no longer throws `NotImplementedException` (crashed after the first task) |
+| `Flow Management/TaskManager.cs` | Trial counter resets after each task (from the second task on, no trials ran) |
 | `Demo Experiments/Shared Utils/Simple Button/SimpleButton.cs` | Counts touchers, so one push with fingertip + palm (or two hands) presses once |
 | `Utilities/General Scripts/ResXRHeadsetServices.cs` | Fixes `Instance` staying null (private `Awake` hid the singleton's), which crashed the first passthrough toggle; clears the eye camera to transparent while passthrough is on; finds OVRManager and the eye camera when not assigned |
 | `Demo Experiments/Shared Utils/Instructions Panel/Scripts/InstructionsPanel.cs` | Fixes the one-frame full-size flash before the show animation; gentler grow-in (from 90%); optional show delay and sound |
@@ -111,12 +113,16 @@ template changes:
 | `ResXRPlayer/ResXR Hand/ResXRHand.cs`, `ResXR Hand.prefab` | Palm toucher |
 | `ResXRPlayer/ResXR Player.prefab` | Fade overlay quad moved from 0.10 to 0.11 m (it sat on the camera's near clip plane and flickered) |
 | `Pincher.cs`, `ResXRPlayer.cs`, `ImagesRating.cs`, `ListExtensions.cs` | No longer depend on the Visual Scripting package (removed `using` lines; Visual Scripting helpers replaced with the standard Unity calls) |
-| `Meta components/` (folder) | Moved to `Assets/TAUXR/Meta components/` (`ResXR_Template_Documentation.md` still shows the old path) |
+| `Meta components/` (folder) | Moved to `Assets/TAUXR/Meta components/` (`ResXR_Template_Documentation.md` still shows the old path in its text) |
 | Base Scenes, demo scenes, image import settings | Wiring for the above; mipmaps on |
 
 ## Updating from ResXR
 
-Not usually needed. If ResXR releases something worth having, see [UPSTREAM_UPDATES.md](UPSTREAM_UPDATES.md).
+This template is based on ResXR but **does not update automatically**. Someone needs to check ResXR for new versions
+from time to time (every 2-3 months, and before starting a big project) and merge them manually, following
+[UPSTREAM_UPDATES.md](UPSTREAM_UPDATES.md). It also keeps a log of the updates merged so far.
+
+**Last update:** ResXR v0.2.1, merged 2026-12-22.
 
 ## License
 

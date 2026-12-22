@@ -1,5 +1,9 @@
 # ResXR Research Template - Component Documentation
 
+> **TAUXR note:** this is ResXR's own documentation, kept close to the original so updates merge easily. In this
+> template: Unity is 6000.3.24f1, `PlayerRepositioner` was removed, and `Meta components` is in
+> `Assets/TAUXR/Meta components/`. See [README.md](README.md) for all differences.
+
 ## Table of Contents
 
 1. [Introduction](#introduction)

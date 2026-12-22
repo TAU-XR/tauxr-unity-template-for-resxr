@@ -59,8 +59,8 @@ In **Edit → Project Settings → Player**:
 
 ## 6. Replace the README
 - [ ] Replace `README.md` with the contents of `PROJECT_README_TEMPLATE.md` and fill it in.
-- [ ] Delete `STUDIO_SETUP.md`, `UPSTREAM_UPDATES.md` and `PROJECT_README_TEMPLATE.md` from the project — they
-      describe the template, not your project.
+- [ ] Delete `STUDIO_SETUP.md`, `UPSTREAM_UPDATES.md`, `PROJECT_README_TEMPLATE.md`, `CHANGELOG.md` and `CITATION.cff` from
+      the project — they describe the template or ResXR, not your project. (Still cite ResXR when publishing.)
 
 ## 7. First build
 - [ ] Connect a Quest, **File → Build And Run**.
