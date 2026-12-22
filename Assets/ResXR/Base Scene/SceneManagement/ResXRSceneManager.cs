@@ -96,7 +96,7 @@ public class ResXRSceneManager : ResXRSingleton<ResXRSceneManager>
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
         currentSceneName = sceneName;
 
-        //await ResXRPlayer.Instance.FadeViewToColor(Color.clear, FADETOCLEARDURATION);
+        await ResXRPlayer.Instance.FadeViewToColor(Color.clear, FADETOCLEARDURATION);
     }
 
     async public UniTask SwitchActiveScene(string sceneName)
@@ -120,9 +120,17 @@ public class ResXRSceneManager : ResXRSingleton<ResXRSceneManager>
     }
 
 
+    // reloads the scene that is currently active (without a fade)
     public async void RestartActiveScene()
     {
-        await SceneManager.UnloadSceneAsync(FirstSceneToLoadIndex);
-        SceneManager.LoadScene(FirstSceneToLoadIndex, LoadSceneMode.Additive);
+        if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == _baseSceneName)
+        {
+            Debug.LogWarning("There is no active scene to restart besides the Base Scene");
+            return;
+        }
+
+        await SceneManager.UnloadSceneAsync(currentSceneName);
+        await SceneManager.LoadSceneAsync(currentSceneName, LoadSceneMode.Additive);
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName(currentSceneName));
     }
 }

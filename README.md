@@ -83,6 +83,7 @@ Room calibration (lining the virtual scene up with a physical room) is opt-in, a
 - **Git setup** — `.gitattributes` keeps line endings consistent across machines and lets Unity's Smart Merge handle
   scenes and prefabs (see [UPSTREAM_UPDATES.md](UPSTREAM_UPDATES.md)); `build_info.json` (rewritten on every build) is
   no longer tracked.
+- **Minimum Android version** is API 32 (what Meta SDK 205 asks for), also in the demo build profiles.
 - **Package name** `com.tauxr.studiotemplate` — change it per project (see the checklist).
 - Removed packages a Quest project doesn't use: Ads, In-App Purchasing, Analytics, Version Control, Multiplayer
   Center, Visual Scripting, 2D Tilemap. Removed the Meta XR Simulator package (no version works with SDK 205 —
@@ -108,12 +109,14 @@ template changes:
 | `Demo Experiments/Shared Utils/Instructions Panel/Scripts/InstructionsPanelWithConfirmation.cs` | Adds `ShowUntilDismissed` (hide on button press *or* by code) |
 | `Demo Experiments/Shared Utils/Player Position Mark/Scripts/PositionMarkTriggerZone.cs` | Adds `IsHeadInPositionAndFacing` — reliable check when the mark is shown where the participant already stands |
 | `Demo Experiments/Shared Utils/Slider/Scripts/ResXRSlider.cs` | Removes `[SerializeField]` from a property (compile error in Unity 6.3) |
+| `Base Scene/SceneManagement/ResXRSceneManager.cs` | `SwitchActiveScene` fades back in after loading (the view stayed black); `RestartActiveScene` restarts the current scene (it only worked for the first one) |
 | `Base Scene/SceneManagement/ResXRSceneManager.cs`, `ResXRPlayer/ResXRPlayer.cs`, `ProjectInitializer.cs` | Player Repositioner removed (script, prefab and its use in scenes) |
 | `ResXRPlayer/ResXRPlayer.cs` | `RecenterView()` implemented (it was empty); `CalibrateFloorHeight()` logs that it's not implemented instead of silently doing nothing |
 | `ResXRPlayer/ResXR Hand/ResXRHand.cs`, `ResXR Hand.prefab` | Palm toucher |
 | `ResXRPlayer/ResXR Player.prefab` | Fade overlay quad moved from 0.10 to 0.11 m (it sat on the camera's near clip plane and flickered) |
 | `Pincher.cs`, `ResXRPlayer.cs`, `ImagesRating.cs`, `ListExtensions.cs` | No longer depend on the Visual Scripting package (removed `using` lines; Visual Scripting helpers replaced with the standard Unity calls) |
 | `Meta components/` (folder) | Moved to `Assets/TAUXR/Meta components/` (`ResXR_Template_Documentation.md` still shows the old path in its text) |
+| `Arena V2`, `Enviroment`, `Eye Tracking Test`, `Simple Button` prefabs, Live Monitor scene, `Thinker material` | Removed or replaced references to scripts, meshes, materials and textures that don't exist |
 | Base Scenes, demo scenes, image import settings | Wiring for the above; mipmaps on |
 
 ## Updating from ResXR
